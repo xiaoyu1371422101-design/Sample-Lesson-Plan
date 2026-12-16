@@ -1,0 +1,55 @@
+body.lv4 .hero.hero-redesigned .hero-body { display: grid; grid-template-columns: minmax(0px, 1.48fr) minmax(0px, 1fr); align-items: center; gap: 48px; padding-top: 58px; }
+body.lv4 .hero.hero-redesigned .hero-left { display: flex; flex-direction: column; width: auto; min-width: 0px; max-width: none; }
+body.lv4 .hero.hero-redesigned .lv4-chip { align-self: flex-start; margin: 0px; max-width: 100%; }
+body.lv4 .hero.hero-redesigned .hero-left h1 { font-size: 44px; line-height: 1.25; letter-spacing: -1px; margin: 20px 0px; font-weight: 800; }
+body.lv4 .hero.hero-redesigned .hero-summary { width: 100%; max-width: 650px; margin-top: 22px; }
+body.lv4 .hero.hero-redesigned .hero-desc { line-height: 1.95; margin: 0px; color: rgb(121, 84, 61); text-wrap: pretty; font-size: 16px !important; }
+body.lv4 .hero.hero-redesigned .hero-actions { display: flex; align-items: center; justify-content: flex-start; gap: 28px; width: 100%; max-width: 650px; margin-top: 20px; padding: 0px; border: 0px; }
+body.lv4 .hero.hero-redesigned .hero-video { width: 360px; max-width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; gap: 10px; box-shadow: rgba(58, 26, 10, 0.14) 0px 8px 22px; }
+body.lv4 .hero.hero-redesigned .hero-video-play { width: 40px; height: 40px; box-shadow: rgba(255, 210, 170, 0.08) 0px 0px 0px 6px; }
+body.lv4 .hero.hero-redesigned .hero-video-play svg { width: 18px; height: 18px; }
+body.lv4 .hero.hero-redesigned .hero-video-title { font-size: 16px !important; letter-spacing: 0.5px; }
+body.lv4 .hero.hero-redesigned .hero-video-note { font-size: 12px !important; }
+body.lv4 .hero.hero-redesigned .hero-cta { margin: 0px; padding: 0px; flex: 0 0 auto; }
+body.lv4 .hero.hero-redesigned .btn-primary { min-height: 52px; min-width: 154px; justify-content: center; gap: 12px; padding: 14px 24px; box-shadow: rgba(242, 101, 34, 0.15) 0px 8px 20px; font-size: 16px !important; }
+body.lv4 .hero.hero-redesigned .hero-right { display: flex; min-width: 0px; width: 100%; justify-content: center; align-items: center; }
+body.lv4 .hero.hero-redesigned .hero-art { width: 100%; max-width: 460px; flex: 0 0 auto; }
+body.lv4 .hero.hero-redesigned .hero-art img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+body.lv4 .hero.hero-redesigned .course-info { margin-top: 44px; }
+body.lv4 .hero.hero-redesigned .hero-media { display: grid; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr); gap: 24px; align-items: start; width: 100%; max-width: 100%; }
+body.lv4 .hero.hero-redesigned .hero-intro { min-width: 0px; display: flex; flex-direction: column; }
+body.lv4 .hero.hero-redesigned .hero-intro .hero-summary { margin-top: 0px; }
+body.lv4 .hero.hero-redesigned .hero-media .hero-video { width: 100%; min-width: 0px; }
+body.lv4 .hero.hero-redesigned .hero-intro .hero-actions { margin-top: 20px; }
+@media not all {
+  body.lv4 .hero.hero-redesigned .hero-body { gap: 26px; grid-template-columns: minmax(0px, 1.6fr) minmax(0px, 1fr); }
+  body.lv4 .hero.hero-redesigned .hero-left h1 { font-size: 40px; }
+  body.lv4 .hero.hero-redesigned .hero-actions { gap: 22px; }
+  body.lv4 .hero.hero-redesigned .hero-video { width: 340px; }
+}
+@media not all {
+  body.lv4 .hero.hero-redesigned .hero-body { grid-template-columns: 1fr; padding-top: 38px; gap: 0px; }
+  body.lv4 .hero.hero-redesigned .hero-left { width: 100%; }
+  body.lv4 .hero.hero-redesigned .hero-left h1 { font-size: 40px; }
+  body.lv4 .hero.hero-redesigned .hero-summary, body.lv4 .hero.hero-redesigned .hero-actions { max-width: none; }
+  body.lv4 .hero.hero-redesigned .hero-right { display: none; }
+  body.lv4 .hero.hero-redesigned .hero-actions { justify-content: flex-start; gap: 40px; }
+  body.lv4 .hero.hero-redesigned .course-info { margin-top: 32px; }
+}
+@media not all {
+  body.lv4 .hero.hero-redesigned .hero-body { padding-top: 30px; }
+  body.lv4 .hero.hero-redesigned .hero-left h1 { font-size: 32px; line-height: 1.25; letter-spacing: -1px; margin: 20px 0px 16px; }
+  body.lv4 .hero.hero-redesigned .lv4-chip { gap: 7px; flex-wrap: wrap; padding: 9px 12px; }
+  body.lv4 .hero.hero-redesigned .chip-main, body.lv4 .hero.hero-redesigned .chip-sub { font-size: 12px !important; }
+  body.lv4 .hero.hero-redesigned .hero-desc { font-size: 16px !important; line-height: 1.9; }
+  body.lv4 .hero.hero-redesigned .hero-actions { flex-direction: column; align-items: stretch; gap: 20px; margin-top: 20px; padding-top: 0px; }
+  body.lv4 .hero.hero-redesigned .hero-video { width: 100%; aspect-ratio: 16 / 9; max-height: 230px; }
+  body.lv4 .hero.hero-redesigned .hero-video-play { width: 48px; height: 48px; }
+  body.lv4 .hero.hero-redesigned .hero-video-title { font-size: 18px !important; }
+  body.lv4 .hero.hero-redesigned .hero-cta { width: 100%; }
+  body.lv4 .hero.hero-redesigned .btn-primary { width: 100%; min-height: 50px; }
+  body.lv4 .hero.hero-redesigned .course-info { margin-top: 30px; }
+}
+@media not all {
+  body.lv4 .hero.hero-redesigned .hero-media { grid-template-columns: 1fr; gap: 22px; }
+}

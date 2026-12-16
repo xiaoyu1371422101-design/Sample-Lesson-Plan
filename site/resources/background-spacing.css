@@ -1,0 +1,27 @@
+/* 恢复原版满幅暖色背景，固定内容容器不再形成独立色块。 */
+html{
+ background-color:#fff8f3;
+ background-image:
+  radial-gradient(ellipse 760px 640px at 8% 0px,rgba(255,178,122,.4),rgba(255,178,122,0) 75%),
+  radial-gradient(ellipse 740px 640px at 78% 150px,rgba(255,217,168,.32),rgba(255,217,168,0) 75%),
+  radial-gradient(ellipse 620px 480px at 66% 690px,rgba(246,195,207,.24),rgba(246,195,207,0) 74%),
+  linear-gradient(#ffeadb 0px,#fff3e9 460px,#fff8f3 1100px);
+ background-repeat:no-repeat;
+ background-size:100% 1500px;
+}
+body.lv4,body.lv4.rsc-page,body.lv4>.lv4-page,body.lv4 .hero,
+body.lv4 .lv4-panel,body.lv4 .lv4-panel>section,body.lv4 .lv4-footer{background:transparent!important}
+body.lv4 .hero-backdrop,body.lv4 .rsc-glow{display:none!important}
+/* 保留视频、简介、插图三列分布，用间距和留白改善首屏节奏。 */
+body.lv4 .hero.hero-redesigned .hero-body{grid-template-columns:980px 440px;gap:60px}
+body.lv4 .hero.hero-redesigned .hero-left{width:980px}
+body.lv4 .hero.hero-redesigned .hero-left h1{margin:24px 0 34px}
+body.lv4 .hero.hero-redesigned .hero-media{grid-template-columns:400px minmax(0,1fr);gap:44px}
+body.lv4 .hero.hero-redesigned .hero-media .hero-video{width:400px;border-radius:17px;gap:13px}
+body.lv4 .hero.hero-redesigned .hero-intro{padding-top:0}
+body.lv4 .hero.hero-redesigned .hero-intro-heading{margin-bottom:18px;letter-spacing:.25px}
+body.lv4 .hero.hero-redesigned .hero-desc{line-height:2!important;color:#805d46}
+body.lv4 .hero.hero-redesigned .hero-intro .hero-actions{margin-top:28px}
+body.lv4 .hero.hero-redesigned .hero-right{width:440px}
+body.lv4 .hero.hero-redesigned .hero-art{width:440px;max-width:440px}
+body.lv4 .hero.hero-redesigned .btn-primary{min-width:164px;padding-inline:26px}

@@ -1,0 +1,15 @@
+{
+  "name": "ai-new-media-course",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI+新媒体运营课程网站",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sync": "node tools/sync-resources.cjs",
+    "check": "node tools/check-site.cjs",
+    "build": "node tools/build-pages.cjs",
+    "start": "node tools/serve.cjs"
+  }
+}

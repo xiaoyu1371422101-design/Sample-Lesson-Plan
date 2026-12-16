@@ -1,0 +1,103 @@
+.course-resources-section{padding-bottom:40px}
+.course-resource-header{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.course-resource-header h2{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.25;margin:0 0 13px}
+.course-resource-header p{font-size:16px;line-height:1.8;color:#8a6b58;margin:0}
+.resource-library-link{display:inline-flex;align-items:center;gap:15px;padding:13px 23px;border:1px solid #edbea0;border-radius:30px;color:#b54814;font-size:15px;font-weight:650;background:#fffdf9;white-space:nowrap}
+.resource-library-link:hover{background:#fff0e3;border-color:#dc8d58}
+.resource-division{display:grid;grid-template-columns:1fr 1.28fr;gap:24px;align-items:stretch}
+.resource-category{border:1px solid #eddbce;border-radius:22px;background:#fffdfb;overflow:hidden}
+.resource-category-top{padding:28px 30px 23px;border-bottom:1px solid #efdfd2}
+.resource-category-top .category-kicker{font:600 11px Inter,sans-serif;letter-spacing:1.6px;color:#b67e57;display:block;margin-bottom:12px}
+.resource-category-top h3{font-size:26px;line-height:1.4;letter-spacing:-.4px;margin:0 0 10px;font-weight:750}
+.resource-category-top p{font-size:15px;line-height:1.85;color:#896951;margin:0}
+.enterprise-category .resource-category-top{background:linear-gradient(125deg,#fff1df,#fffaf4)}
+.teaching-category .resource-category-top{background:linear-gradient(125deg,#fff5eb,#fffdfb)}
+.enterprise-example{margin:24px 28px;padding:22px;border-radius:14px;background:#fff5e8;border:1px solid #f3dcc3}
+.enterprise-example .example-tag{font-size:12px;color:#a9602f;display:block;margin-bottom:10px}
+.enterprise-example h4{font-size:20px;margin:0 0 10px;line-height:1.5}
+.enterprise-example p{font-size:15px;line-height:1.9;color:#85654e;margin:0}
+.enterprise-process{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#a36b42;gap:8px;margin-top:19px;padding-top:17px;border-top:1px solid #ecd6bd}
+.enterprise-process i{font-style:normal;color:#cba581}
+.enterprise-items{list-style:none;margin:0;padding:0 29px 29px;display:grid;gap:18px}
+.enterprise-items li{display:flex;align-items:baseline;gap:15px}
+.enterprise-items .enterprise-no{font:500 12px Inter,sans-serif;color:#c4844b}
+.enterprise-items h4{font-size:16px;font-weight:650;margin:0 0 5px}
+.enterprise-items p{font-size:14px;line-height:1.8;color:#98765c;margin:0}
+.teaching-resource-items{padding:8px 28px 14px;list-style:none;margin:0}
+.teaching-resource-items li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;align-items:center;padding:21px 0;border-bottom:1px solid #f1e4da}
+.teaching-resource-items li:last-child{border-bottom:0}
+.teaching-resource-icon{display:flex;align-items:center;justify-content:center;background:#fff0e1;color:#d15c21;border-radius:12px;width:44px;height:44px;font:600 14px Inter,sans-serif}
+.teaching-resource-icon svg{width:22px;height:22px}
+.teaching-resource-items h4{font-size:18px;line-height:1.5;margin:0 0 6px;font-weight:700}
+.teaching-resource-items p{font-size:14px;line-height:1.8;margin:0;color:#957158}
+.teaching-resource-kind{font-size:12px;color:#b48a6a;white-space:nowrap}
+.resource-connection{display:flex;align-items:center;gap:15px;padding:20px 24px;margin-top:24px;border:1px solid #efdfd2;border-radius:14px;background:#fff9f2;color:#8e674c;font-size:15px;line-height:1.8}
+.resource-connection strong{color:#b44c18;white-space:nowrap}
+.lv4-tabs{scroll-margin-top:18px}
+.lv4-panel{scroll-margin-top:90px;min-height:max(1000px,calc(100vh / var(--display-compensation,1)))}
+.lv4-panel[data-panel="course-resources"]{min-height:0}
+.course-resources-section>.resource-learning-flow:last-child{margin-bottom:0}
+.resource-learning-flow{padding:28px;border:1px solid #ecd9c9;border-radius:22px;background:#fffcf8;margin-bottom:36px}
+.resource-flow-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:23px}
+.flow-eyebrow{font:600 11px Inter,sans-serif;letter-spacing:1.5px;color:#b47a52;display:block;margin-bottom:10px}
+.resource-flow-heading h3{font-size:25px;line-height:1.5;letter-spacing:-.5px;margin:0;font-weight:750}
+.resource-flow-heading>p{font-size:14px;color:#99755a;line-height:1.8;max-width:380px;margin:0 0 3px}
+.teacher-support{display:flex;align-items:center;gap:18px;padding:17px 20px;margin-bottom:25px;background:#f7f0e7;border:1px solid #eaddcb;border-radius:12px}
+.teacher-support-label{font-size:15px;font-weight:700;color:#705039;white-space:nowrap}
+.teacher-support-materials{display:flex;gap:8px;flex:none}
+.teacher-support-materials span{padding:5px 12px;border-radius:18px;background:#fffdf8;border:1px solid #eadac5;color:#967049;font-size:13px}
+.teacher-support p{font-size:14px;line-height:1.7;color:#8c6c51;margin:0;flex:1}
+.teacher-support-target{font-size:13px;color:#a2764c;white-space:nowrap}
+.student-learning-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.13fr;gap:18px}
+.learning-step{position:relative;display:flex;flex-direction:column;padding:22px 20px 19px;border:1px solid #efdcc9;border-radius:14px;background:#fffaf4;min-width:0}
+.learning-step:not(:last-child):after{content:'→';position:absolute;right:-17px;top:26px;font-size:18px;color:#c68c58;z-index:1;background:#fffcf8;width:16px;text-align:center}
+.learning-step-top{display:flex;align-items:center;gap:10px;margin-bottom:17px}
+.learning-step-top>span{font:600 12px Inter,sans-serif;background:#f4e1cc;color:#a7652f;border-radius:8px;display:flex;align-items:center;justify-content:center;width:30px;height:30px}
+.learning-step-top>strong{font-size:17px;color:#9d4a1d}
+.learning-step h4{font-size:17px;line-height:1.65;margin:0 0 11px;font-weight:700}
+.learning-step>p{font-size:14px;line-height:1.95;color:#8d6a50;margin:0 0 18px;min-height:81px}
+.step-materials{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 21px}
+.step-materials span{font-size:12px;border:1px solid #ecd6bc;border-radius:18px;background:white;color:#a16f42;padding:4px 10px}
+.step-outcome{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:16px;border-top:1px solid #eedecb;font-size:13px;line-height:1.7}
+.step-outcome b{font-size:11px;font-weight:600;color:#b28b66}
+.step-outcome>span{color:#775438}
+.step-class{background:#fff9f3}.step-after{background:#fff7ec}
+.step-evaluation{background:#f8f4ee;border-color:#e4d4c0}
+.step-evaluation .learning-step-top>strong{color:#7b5534}
+.dual-evaluation{display:grid;gap:11px;margin-bottom:17px}
+.dual-evaluation>div{padding:12px;border-radius:10px;background:#fffdf9;border:1px solid #e9dccb}
+.dual-evaluation h5{font-size:14px;line-height:1.5;font-weight:700;margin:0 0 6px;color:#8e5a2b}
+.dual-evaluation p{font-size:13px;line-height:1.75;color:#99775b;margin:0}
+.flow-evaluation-link{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;color:#b34e1b;margin-top:auto;padding-top:7px}
+.flow-evaluation-link:hover{color:#ef621e}
+.learning-feedback{display:flex;align-items:center;gap:17px;margin-top:22px;border-top:1px dashed #dec9af;padding:18px 4px 0;font-size:14px;line-height:1.8;color:#99765b}
+.learning-feedback strong{font-size:14px;color:#9a6336;white-space:nowrap}
+.feedback-loop{font-size:26px;margin-left:auto;color:#ba8754;line-height:1}
+.resource-taxonomy-heading{margin:0 0 20px}
+.resource-taxonomy-heading h3{font-size:24px;line-height:1.5;font-weight:750;margin:0 0 9px;letter-spacing:-.4px}
+.resource-taxonomy-heading p{font-size:15px;color:#957158;line-height:1.8;margin:0}
+/* 课程资源模块统一使用清晰的无衬线中文字体。 */
+.course-resources-section,.course-resources-section :is(h2,h3,h4,h5,p,a,span,strong,b){font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif}
+.course-resource-header h2{font-size:40px;line-height:1.35;font-weight:700}
+.course-resource-header p{font-size:16px;line-height:1.9}
+.resource-flow-heading h3{font-size:28px;line-height:1.5;font-weight:700;letter-spacing:0}
+.resource-flow-heading>p{font-size:15px;line-height:1.85;color:#8e6a51;max-width:600px;text-wrap:pretty}
+.flow-eyebrow{font-size:12px;letter-spacing:1.3px}
+.teacher-support{padding:19px 22px;gap:20px}
+.teacher-support-label{font-size:17px;font-weight:700}
+.teacher-support-materials span{font-size:14px}
+.teacher-support p{font-size:15px;line-height:1.85}
+.teacher-support-target{font-size:14px}
+.learning-step{padding:24px 21px 22px}
+.learning-step-top{margin-bottom:20px}
+.learning-step-top>strong{font-size:20px;font-weight:700}
+.learning-step-top>span{font-size:13px}
+.learning-step h4{font-size:18px;font-weight:700;line-height:1.7;margin-bottom:13px}
+.learning-step>p{font-size:16px;line-height:1.9;color:#846049;min-height:92px;margin-bottom:21px;text-wrap:balance}
+.step-materials span{font-size:14px;padding:5px 11px}
+.step-outcome{font-size:15px;line-height:1.85;padding-top:18px}
+.dual-evaluation h5{font-size:16px;font-weight:700;line-height:1.65}
+.dual-evaluation p{font-size:15px;line-height:1.85;color:#8d6a50}
+.dual-evaluation>div{padding:14px}
+.flow-evaluation-link{font-size:15px;line-height:1.8}
+.learning-feedback,.learning-feedback strong{font-size:15px;line-height:1.9}

@@ -1,0 +1,27 @@
+/* 目录展开只改变内部内容，不改变左右布局及整页高度。 */
+body.lv4.rsc-page .project-rail{
+ height:744px;
+ min-height:744px;
+ max-height:744px;
+ overflow-y:auto;
+ overflow-x:hidden;
+ overflow-anchor:none;
+ overscroll-behavior-y:contain;
+ scrollbar-gutter:stable;
+ scrollbar-width:thin;
+ scrollbar-color:#dfc3ad transparent;
+}
+body.lv4.rsc-page .project-rail .rail-heading{
+ position:sticky;
+ top:0;
+ z-index:2;
+ background:#fffdfb;
+}
+body.lv4.rsc-page .project-rail .library-project{overflow-anchor:none}
+body.lv4.rsc-page .library-layout{overflow-anchor:none}
+/* 为完整任务名称预留空间，保持当前阅读字号，不换行也不截断。 */
+body.lv4.rsc-page .library-layout{grid-template-columns:320px minmax(0,1fr)}
+body.lv4.rsc-page .project-rail .task-link{align-items:center;flex-wrap:nowrap}
+body.lv4.rsc-page .project-rail .task-link>b{flex:0 0 26px}
+body.lv4.rsc-page .project-rail .task-link>span:not(.task-dot){white-space:nowrap;min-width:0}
+body.lv4.rsc-page .project-rail .task-link>.task-dot{flex:0 0 15px;text-align:right}

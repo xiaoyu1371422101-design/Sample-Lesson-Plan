@@ -1,0 +1,91 @@
+/* 全站使用与课程资源库一致的阅读字号：正文16px、说明14px、卡片标题18px。 */
+body.lv4{font-size:16px;line-height:1.75}
+body.lv4 .lv4-nav{height:72px;gap:20px!important}
+body.lv4 .nav-brand{gap:10px}
+body.lv4 .brand-name{font-size:18px!important}
+body.lv4 .brand-mark{font-size:14px!important;width:34px;height:34px}
+body.lv4 .nav-links{gap:8px!important}
+body.lv4 .nav-link{font-size:16px!important;line-height:1.5;padding:8px 10px}
+body.lv4 .nav-login,body.lv4 .nav-join{font-size:15px!important;line-height:1.5}
+body.lv4 .nav-actions{gap:16px}
+body.lv4 .lv4-tab{font-size:16px!important;line-height:1.5;padding:12px 19px;white-space:nowrap}
+body.lv4 .lv4-tabs{height:auto;max-width:100%;gap:5px}
+body.lv4 .lv4-footer{font-size:14px;line-height:1.7}
+body.lv4 .lv4-footer a,body.lv4 .lv4-footer p,body.lv4 .lv4-footer span{font-size:14px!important}
+body.lv4:not(.rsc-page) .hero-mid-title{font-size:19px!important;line-height:1.5}
+body.lv4:not(.rsc-page) .hero-desc{font-size:16px!important;line-height:1.95}
+body.lv4:not(.rsc-page) .hero-video-title{font-size:18px!important}
+body.lv4:not(.rsc-page) .hero-video-note{font-size:14px!important}
+body.lv4:not(.rsc-page) .chip-main,body.lv4:not(.rsc-page) .chip-sub{font-size:14px!important}
+body.lv4:not(.rsc-page) .btn-primary{font-size:16px!important}
+body.lv4:not(.rsc-page) .ci-head,body.lv4:not(.rsc-page) .ci-k{font-size:16px!important;letter-spacing:1px}
+body.lv4:not(.rsc-page) .ci-v{font-size:19px!important}
+body.lv4:not(.rsc-page) .ci-text{font-size:16px!important;line-height:1.95}
+body.lv4:not(.rsc-page) .ci-en{font-size:12px!important}
+body.lv4:not(.rsc-page) .ci-block{grid-template-columns:124px minmax(0,1fr)}
+body.lv4 .pcm-card-name{font-size:22px!important;line-height:1.5}
+body.lv4 .pcm-card{min-height:210px;height:auto;padding:22px}
+body.lv4 .pcm-card-idx{font-size:14px}
+body.lv4 .pcm-card-en{font-size:12px;line-height:1.7;letter-spacing:.6px}
+body.lv4 .pcm-task{font-size:16px;line-height:1.7;white-space:normal}
+body.lv4 .pcm-tag{font-size:14px!important;line-height:1.5}
+body.lv4 .pcm-row{height:auto;min-height:50px;padding:11px 16px;gap:16px;flex-wrap:wrap}
+body.lv4 .pcm-tags{flex-wrap:wrap;gap:7px}
+body.lv4 .plp-stage-name{font-size:24px;line-height:1.5}
+body.lv4 .plp-stage-goal{font-size:16px;line-height:1.85}
+body.lv4 .plp-stage-count{font-size:14px;line-height:1.6}
+body.lv4 .plp-task-name{font-size:18px;line-height:1.65}
+body.lv4 .plp-task-desc{font-size:15px;line-height:1.8}
+body.lv4 .plp-task-no{font-size:15px;width:48px;height:34px}
+body.lv4 .plp-task-go{font-size:15px;white-space:nowrap}
+body.lv4 .plp-task-body{flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+body.lv4 .plp-task{padding-block:18px}
+body.lv4 .pas-kicker{font-size:17px!important;letter-spacing:.5px}
+body.lv4 .pas-std-intro{font-size:16px!important;line-height:1.85}
+body.lv4 .pas-legend li{font-size:15px!important}
+body.lv4 .pas-svg{width:100%;max-width:540px}
+body.lv4 .pas-card{padding:28px}
+body.lv4 course-atlas-app .soft-btn,body.lv4 course-atlas-app .text-btn{font-size:14px;min-height:36px;padding-inline:12px}
+body.lv4 course-atlas-app .graph-caption,body.lv4 course-atlas-app .graph-caption b{font-size:13px}
+body.lv4 course-atlas-app .search-box{height:38px;width:235px}
+body.lv4 course-atlas-app .search-box input{font-size:14px}
+body.lv4 course-atlas-app .search-result{font-size:13px}
+body.lv4 course-atlas-app .graph-toolbar{min-height:70px;flex-wrap:wrap;row-gap:10px}
+body.lv4 course-atlas-app .legend-panel{width:220px;max-height:calc(100% - 170px);top:85px}
+body.lv4 course-atlas-app .legend-head{font-size:16px}
+body.lv4 course-atlas-app .legend-group-title{font-size:13px}
+body.lv4 course-atlas-app .legend-item{font-size:14px;height:38px}
+body.lv4 course-atlas-app .legend-icon{font-size:12px;width:23px;height:23px;flex-basis:23px}
+body.lv4 course-atlas-app .legend-num{font-size:13px}
+body.lv4 course-atlas-app .legend-panel.collapsed{width:42px;height:42px}
+body.lv4 course-atlas-app .legend-panel.collapsed .legend-head{font-size:0}
+body.lv4 course-atlas-app .graph-hint,body.lv4 course-atlas-app .zoom-value{font-size:13px;line-height:1.6}
+body.lv4 course-atlas-app .graph-hint{max-width:calc(100% - 32px);padding:9px 14px}
+body.lv4 course-atlas-app .detail-category,body.lv4 course-atlas-app .detail-tag,body.lv4 course-atlas-app .detail-related{font-size:13px;line-height:1.7;height:auto}
+body.lv4 course-atlas-app .detail-title{font-size:20px;line-height:1.5}
+body.lv4 course-atlas-app .detail-desc{font-size:15px;line-height:1.8}
+body.lv4 course-atlas-app .detail-stats b{font-size:17px}
+body.lv4 course-atlas-app .detail-stats span{font-size:13px}
+body.lv4 course-atlas-app .node-detail,body.lv4 course-atlas-app .ability-detail{width:350px;max-width:calc(100% - 30px)}
+body.lv4 course-atlas-app .ability-graph{height:850px}
+body.lv4 course-atlas-app .ability-toolbar{min-height:86px;flex-basis:auto;flex-wrap:wrap;padding:15px 18px;gap:12px}
+body.lv4 course-atlas-app .ability-title{flex-wrap:wrap;gap:10px}
+body.lv4 course-atlas-app .ability-title strong{font-size:19px}
+body.lv4 course-atlas-app .ability-kicker{font-size:12px}
+body.lv4 course-atlas-app .ability-stat-pill{font-size:12px;height:27px}
+body.lv4 course-atlas-app .switch-control{font-size:14px}
+body.lv4 course-atlas-app .ability-reset{width:36px;height:36px}
+body.lv4 course-atlas-app .ability-viewport{flex:1;min-height:0;overflow-x:auto;overflow-y:hidden;position:relative}
+body.lv4 course-atlas-app .ability-stage{height:100%;min-width:1680px}
+body.lv4 course-atlas-app .ability-columns{padding:16px 14px 40px;gap:14px}
+body.lv4 course-atlas-app .ability-column-head{font-size:15px;height:44px;flex-basis:44px;padding:8px 12px}
+body.lv4 course-atlas-app .ability-column-head .head-count{font-size:12px}
+body.lv4 course-atlas-app .ability-column-sub{font-size:13px;height:38px;flex-basis:38px}
+body.lv4 course-atlas-app .ability-pill{padding:11px 10px;min-height:44px}
+body.lv4 course-atlas-app .ability-pill-name,body.lv4 course-atlas-app .ability-column.column-knowledge .ability-pill-name{font-size:14px;line-height:1.7}
+body.lv4 course-atlas-app .ability-pill-degree{font-size:11px;min-width:20px;height:20px}
+body.lv4 course-atlas-app .ability-tip,body.lv4 course-atlas-app .ability-empty-line{font-size:13px}
+body.lv4 course-atlas-app .ability-column-body .empty-state{font-size:14px}
+@media(min-width:1001px) and (max-width:1199px){body.lv4 .lv4-nav{gap:12px!important}body.lv4 .nav-links{gap:2px!important}body.lv4 .nav-link{font-size:15px!important;padding:7px 6px}body.lv4 .brand-name{font-size:16px!important}body.lv4 .nav-login{display:none}body.lv4 .nav-join{padding:10px 14px}}
+@media(max-width:1000px){body.lv4 .lv4-nav{height:66px}body.lv4 .lv4-tab{font-size:15px!important;padding:11px 14px}body.lv4 .lv4-tabs{width:fit-content;max-width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}body.lv4 .pcm-theme{flex-direction:column}body.lv4 .pcm-card{min-height:175px;width:100%}body.lv4 .pcm-card-bottom{gap:8px}body.lv4 .pcm-row{align-items:flex-start}body.lv4 .plp-stage-head{flex-wrap:wrap}body.lv4 .plp-stage-name{font-size:22px}body.lv4 course-atlas-app .graph-toolbar{min-height:110px}body.lv4 course-atlas-app .legend-panel{top:125px}body.lv4 course-atlas-app .ability-actions{flex-wrap:wrap}}
+@media(max-width:600px){body.lv4 .brand-name{font-size:16px!important}body.lv4 .nav-join{font-size:14px!important}body.lv4 .lv4-nav{gap:10px!important}body.lv4 .hero-main{flex-direction:column;gap:22px}body.lv4 .hero-video{width:100%;max-width:100%}body.lv4 .hero-mid{width:100%}body.lv4:not(.rsc-page) .hero-left h1{font-size:40px}body.lv4:not(.rsc-page) .ci-block{grid-template-columns:1fr}body.lv4 .pcm-card-name{font-size:21px!important}body.lv4 .pcm-row{flex-direction:column;gap:10px}body.lv4 .plp-tasks{padding:10px 16px 18px}body.lv4 .plp-task{gap:12px;flex-wrap:wrap}body.lv4 .plp-task-body{flex:1;min-width:160px}body.lv4 .plp-task-go{margin-left:auto}body.lv4 .pas-card{padding:22px 14px}body.lv4 .pas-std-grid{gap:18px}body.lv4 course-atlas-app .graph-caption{display:none}body.lv4 course-atlas-app .graph-hint{font-size:12px}body.lv4 course-atlas-app .search-box{width:auto;min-width:0;flex:1}body.lv4 course-atlas-app .legend-panel{width:185px}body.lv4 course-atlas-app .ability-title{gap:8px}body.lv4 course-atlas-app .ability-kicker{display:none}body.lv4 course-atlas-app .ability-actions{width:100%;gap:8px}body.lv4 .lv4-footer a,body.lv4 .lv4-footer p,body.lv4 .lv4-footer span{font-size:13px!important}}

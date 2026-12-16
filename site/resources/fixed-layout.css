@@ -1,0 +1,32 @@
+/* 固定电脑端版心：浏览器缩放时保留结构，窄窗口使用横向滚动。 */
+html{overflow-x:auto}
+body.lv4{width:1536px;min-width:1536px;max-width:1536px;margin:0 auto}
+body.lv4>.lv4-page{width:1536px;min-width:1536px;max-width:none}
+body.lv4 .hero{padding:28px 28px 48px}
+body.lv4 .lv4-nav{width:1480px;max-width:none;min-width:1480px;margin-inline:auto;height:76px}
+body.lv4 .nav-links{display:flex!important;gap:18px!important}
+body.lv4 .nav-login{display:inline!important}
+body.lv4 .hero.hero-redesigned .hero-body{width:1480px;grid-template-columns:940px 480px;gap:60px;align-items:start;padding-top:34px}
+body.lv4 .hero.hero-redesigned .hero-left{width:940px}
+body.lv4 .hero.hero-redesigned .hero-left h1{font-size:44px;margin:20px 0 28px}
+body.lv4 .hero.hero-redesigned .hero-media{grid-template-columns:380px 1fr;gap:36px;align-items:start}
+body.lv4 .hero.hero-redesigned .hero-media .hero-video{width:380px;max-height:none;aspect-ratio:16/9}
+body.lv4 .hero.hero-redesigned .hero-video-play{width:54px;height:54px}
+body.lv4 .hero.hero-redesigned .hero-video-title{font-size:18px!important}
+body.lv4 .hero.hero-redesigned .hero-video-note{font-size:14px!important}
+body.lv4 .hero.hero-redesigned .hero-intro{padding-top:1px}
+body.lv4 .hero.hero-redesigned .hero-summary{max-width:none}
+body.lv4 .hero.hero-redesigned .hero-intro-heading{font-size:20px;font-weight:700;line-height:1.5;margin:0 0 12px;color:#2b170e}
+body.lv4 .hero.hero-redesigned .hero-desc{line-height:1.9!important}
+body.lv4 .hero.hero-redesigned .hero-intro .hero-actions{margin-top:24px;flex-direction:row;align-items:center}
+body.lv4 .hero.hero-redesigned .hero-cta{width:auto}
+body.lv4 .hero.hero-redesigned .btn-primary{width:auto;min-width:154px}
+body.lv4 .hero.hero-redesigned .hero-right{display:flex;width:480px;margin-top:0}
+body.lv4 .hero.hero-redesigned .hero-art{max-width:480px;width:480px}
+body.lv4 .hero.hero-redesigned .course-info{width:1480px;margin-top:44px}
+body.lv4 .lv4-panel>section{width:1536px;max-width:none;margin-inline:auto;padding-left:28px!important;padding-right:28px!important}
+body.lv4 .lv4-footer{width:1536px;min-width:1536px;padding-inline:28px}
+body.lv4.rsc-page .rsc-nav{width:1536px;max-width:none;margin-inline:auto;padding-inline:28px}
+body.lv4.rsc-page [data-detail]{width:1536px;max-width:none;padding-inline:28px}
+body.lv4 .lv4-tabs{flex-wrap:nowrap;overflow:visible}
+body.lv4 .lv4-tabs,body.lv4 .project-rail{position:relative;top:auto}

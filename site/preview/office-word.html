@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>PDF图片预览</title>
+    <script src="./js/lazyload.js"></script>
+    <link rel="icon" href="./favicon.ico" type="image/x-icon">
+<script src="./js/jquery-3.6.1.min.js" type="text/javascript"></script>
+<script src="./js/jquery.form.min.js" type="text/javascript"></script>
+<script src="./js/bootbox.min.js" type="text/javascript"></script>
+<script src="./js/watermark.js" type="text/javascript"></script>
+<script src="./js/base64.min.js" type="text/javascript"></script>
+
+<script>
+    /**
+     * 初始化水印
+     */
+    function initWaterMark() {
+        let watermarkTxt = '';
+        if (watermarkTxt !== '') {
+            watermark.init({
+                watermark_txt: '',
+                watermark_x: 0,
+                watermark_y: 0,
+                watermark_rows: 0,
+                watermark_cols: 0,
+                watermark_x_space: 10,
+                watermark_y_space: 10,
+                watermark_font: '微软雅黑',
+                watermark_fontsize: '18px',
+                watermark_color: 'black',
+                watermark_alpha: 0.2,
+                watermark_width: 180,
+                watermark_height: 80,
+                watermark_angle: 10,
+            });
+        }
+    }
+
+    // 中文环境
+    var locale_zh_CN = {
+        OK: '确定',
+        CONFIRM: '确认',
+        CANCEL: '取消'
+    };
+    bootbox.addLocale('locale_zh_CN', locale_zh_CN);
+
+    /**
+     * 需要文件密码
+     */
+    function needFilePassword() {
+        if ('' == 'true') {
+            let promptTitle = "你正在预览加密文件，请输入文件密码。";
+            if ('' == 'true') {
+                promptTitle = "密码错误，请重新输入密码。";
+            }
+
+            bootbox.prompt({
+                title: promptTitle,
+                inputType: 'password',
+                centerVertical: true,
+                locale: 'locale_zh_CN',
+                callback: function (filePassword) {
+                    if (filePassword != null) {
+                        const locationHref = window.location.href;
+                        const isInclude = locationHref.includes("filePassword=");
+                        let redirectUrl = null;
+                        if (isInclude) {
+                            const url = new URL(locationHref);
+                            url.searchParams.set("filePassword", filePassword);
+                            redirectUrl = url.href;
+                        } else {
+                            redirectUrl = locationHref + '&filePassword=' + filePassword;
+                        }
+
+                        window.location.replace(redirectUrl);
+                    } else {
+                        location.reload();
+                    }
+                }
+            });
+        }
+    }
+</script>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        height: 100%;
+        width: 100%;
+    }
+</style>
+    <style>
+        body {
+            background-color: #404040;
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+        }
+        .img-area {
+            text-align: center;
+        }
+        img {
+            max-width: 98%;
+            margin:0 auto;
+            border-radius:3px;
+            box-shadow:rgba(0,0,0,0.15) 0 0 8px;
+            background:#FBFBFB;
+            border:1px solid #ddd;
+            margin:1px auto;
+            margin-left: 15px;
+            padding:5px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+        <div class="img-area">
+            <img class="my-photo" alt="loading"  data-src="./task-2-3-brief/0.jpg" src="./images/loading.gif">
+        </div>
+</div>
+    <img src="./images/pdf.svg" width="63" height="63" style="position: fixed; cursor: pointer; top: 40%; right: 48px; z-index: 999;" alt="使用PDF预览" title="使用PDF预览" onclick="changePreviewType('pdf')"/>
+<script>
+    window.onload = function () {
+        /*初始化水印*/
+        initWaterMark();
+        checkImgs();
+    };
+    window.onscroll = throttle(checkImgs);
+    function changePreviewType(previewType) { location.href = './task-2-3-brief.pdf'; return;
+        var url = window.location.href;
+        if (url.indexOf("officePreviewType=image") !== -1) {
+            url = url.replace("officePreviewType=image", "officePreviewType="+previewType);
+        } else {
+            url = url + "&officePreviewType="+previewType;
+        }
+        if ('allImages' === previewType) {
+            window.open(url)
+        } else {
+            window.location.href = url;
+        }
+    }
+</script>
+</body>
+</html>
