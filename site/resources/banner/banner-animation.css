@@ -1,0 +1,11 @@
+.animated-course-map{position:relative;display:block;width:100%;aspect-ratio:1;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.course-banner-svg{display:block;width:100%;height:100%;overflow:hidden}
+.banner-hit{fill:transparent;stroke:transparent;stroke-width:2;pointer-events:all;cursor:pointer;outline:none}
+.banner-hit:focus-visible{stroke:#c98228;stroke-width:3;stroke-dasharray:7 7;stroke-opacity:.65}
+.course-map-node,.banner-flow,.banner-brain-light{pointer-events:none}
+.node-breath,.node-hover{will-change:transform}
+.node-float,.banner-brain-float,.banner-ai-float{will-change:transform}
+.banner-brain-light{opacity:1}
+.flow-trail{filter:drop-shadow(0 0 5px #ffbd4d)}
+body.lv4 .hero.hero-redesigned .hero-art.hero-art-animated{overflow:visible}
+body.lv4 .hero.hero-redesigned .hero-art.hero-art-animated .animated-course-map{width:100%}
