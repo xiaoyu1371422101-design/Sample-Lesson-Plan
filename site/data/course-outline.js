@@ -142,7 +142,7 @@ window.COURSE_OUTLINE = {
     },
     {
       "no": 4,
-      "name": "直播销售（主播）",
+      "name": "直播销售",
       "tasks": [
         {
           "no": "4.1",
