@@ -1,0 +1,4 @@
+本样例使用GSAP 3.12.5，保留库文件中的版权与授权说明。
+来源：https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js
+项目：https://gsap.com/
+所有运行依赖均已保存到本地，浏览时不需要连接CDN。
