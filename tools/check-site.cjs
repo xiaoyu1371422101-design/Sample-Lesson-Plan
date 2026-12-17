@@ -19,7 +19,7 @@ for(const file of fs.readdirSync(root).filter(f=>f.endsWith('.html'))){
   if(!fs.existsSync(target))errors.push('页面链接不存在：'+file+' → '+ref);
  }
 }
-function inspect(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,item.name);if(item.isDirectory())inspect(file);else if(fs.statSync(file).size>=100*1024*1024)errors.push('文件达到100MiB，无法通过普通Git推送：'+path.relative(root,file));}}
+function inspect(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,item.name);if(item.isDirectory()){inspect(file);continue;}const stat=fs.statSync(file);if(stat.size>=100*1024*1024)errors.push('文件达到100MiB，无法通过普通Git推送：'+path.relative(root,file));if(/\.(mp4|webm|ogg|m4v)$/i.test(item.name)&&stat.size<1024)errors.push('视频文件疑似空文件（小于1KB）：'+path.relative(root,file));}}
 inspect(root);
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}
 console.log('检查通过：'+outline.projects.length+'个项目、'+tasks.size+'个任务、'+resources.length+'份资料，页面与资源链接完整。');
