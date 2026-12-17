@@ -8,6 +8,17 @@
   var DATA = window.__RESOURCES__;
   if (!DATA) return;
 
+
+  var videoStatusStyle=document.createElement('style');
+  videoStatusStyle.textContent='.rsc-video-stage{position:relative}.resource-video-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(18,10,6,.66);color:#fff0de;font:15px/1.9 "Microsoft YaHei",sans-serif;text-align:center;pointer-events:none}.resource-video-status[hidden]{display:none!important}';
+  document.head.appendChild(videoStatusStyle);
+  function videoStatus(text) {
+    var stage=document.querySelector('.rsc-video-stage');if(!stage)return;
+    var status=stage.querySelector('[data-video-status]');
+    if(!status){status=document.createElement('div');status.className='resource-video-status';status.dataset.videoStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');stage.appendChild(status);}
+    status.textContent=text||'';status.hidden=!text;
+  }
+
   var TYPE_ORDER = { video: 0, image: 1, pdf: 2, ppt: 3, excel: 4, word: 5, html: 6 };
 
   var state = {
@@ -219,6 +230,8 @@
       try {
         video.pause();
       } catch (e) {}
+      video.onloadedmetadata=video.oncanplay=video.onplaying=video.onwaiting=video.onerror=null;
+      videoStatus('');
       video.removeAttribute('src');
       video.load();
     }
@@ -256,9 +269,10 @@
       })
     );
 
+    var nativeOffice=['ppt','word','excel'].indexOf(resource.type)>=0;
     setModalChrome(resource);
     clearPreview();
-    showBody(bodyFor(resource.previewType || resource.type));
+    showBody(bodyFor(nativeOffice ? resource.type : (resource.previewType || resource.type)));
     if (el.previewEmpty) el.previewEmpty.hidden = true;
     if (el.modal) {
       el.modal.hidden = false;
@@ -266,12 +280,14 @@
     }
     document.body.style.overflow = 'hidden';
 
-    if (resource.type === 'html' || resource.previewType === 'html') {
+    if (!nativeOffice && (resource.type === 'html' || resource.previewType === 'html')) {
       showBody('html'); el.previewEmpty.hidden = Boolean(resource.src);
       if (resource.src) document.querySelector('[data-html-preview]').src = resource.previewSrc || resource.src;
     }
     var hasFile = Boolean(resource.src);
-    if (resource.type === 'html' || resource.previewType === 'html') {
+    if (nativeOffice) {
+      mountOffice(resource);
+    } else if (resource.type === 'html' || resource.previewType === 'html') {
       // 已在上方挂载HTML，继续执行弹层导航与焦点设置。
     } else if (!hasFile) {
       showBody('empty');
@@ -336,8 +352,18 @@
 
     if (resource.posterUrl) video.setAttribute('poster', resource.posterUrl);
     else video.removeAttribute('poster');
+    video.preload='metadata';video.controls=true;video.playsInline=true;
+    videoStatus('正在加载视频…');
+    function currentVideo(){return preview.key===resource.key&&el.modal&&!el.modal.hidden;}
+    video.onloadedmetadata=function(){if(currentVideo())videoStatus('');};
+    video.oncanplay=video.onplaying=function(){if(currentVideo())videoStatus('');};
+    video.onwaiting=function(){if(currentVideo())videoStatus('视频缓冲中…');};
+    video.onerror=function(){if(!currentVideo())return;var code=video.error&&video.error.code;videoStatus(code===2?'视频加载失败，请检查网络后重试，或点击下载查看。':'视频暂时无法播放，请联系课程负责人确认文件完整性或浏览器支持的编码。');};
     video.src = resource.src;
     video.playbackRate = 1;
+    video.load();
+    var playRequest=video.play();
+    if(playRequest&&playRequest.catch)playRequest.catch(function(error){if(currentVideo()&&error.name==='NotAllowedError')videoStatus('');});
 
     if (chapters) {
       chapters.textContent = '';
@@ -534,64 +560,25 @@
   }
 
   function mountOffice(resource) {
-    var iframe = document.querySelector('[data-office]');
-    var loading = document.querySelector('[data-office-loading]');
-    var fallback = document.querySelector('[data-office-fallback]');
-    var fallbackText = document.querySelector('[data-office-fallback-text]');
-    var newLink = document.querySelector('[data-office-new]');
-    var downloadLink = document.querySelector('[data-office-download]');
-    var loadingText = document.querySelector('[data-office-loading-text]');
-    if (!iframe) return;
-
-    if (loading) loading.hidden = false;
-    if (fallback) fallback.hidden = true;
-    if (loadingText) loadingText.textContent = '正在转换文档，请稍候…';
-
-    var url = resource.kkUrl || '';
-    if (newLink) newLink.href = url || resource.absSrc || '#';
-    if (downloadLink) downloadLink.href = resource.src || '#';
-
-    if (!url || !DATA.kkEnabled) {
-      if (loading) loading.hidden = true;
-      if (fallback) fallback.hidden = false;
-      if (fallbackText) {
-        fallbackText.textContent =
-          '此文档可直接下载查看。如已配置配套 PDF 或 HTML 预览，请点击新窗口打开。';
-      }
-      return;
-    }
-
-    iframe.addEventListener('load', onOfficeLoad);
-    iframe.addEventListener('error', onOfficeError);
-    iframe.src = url;
-
-    function onOfficeLoad() {
-      if (preview.key !== resource.key) return;
-      if (loading) loading.hidden = true;
-      if (preview.officeTimer) {
-        window.clearTimeout(preview.officeTimer);
-        preview.officeTimer = null;
-      }
-      iframe.removeEventListener('load', onOfficeLoad);
-      iframe.removeEventListener('error', onOfficeError);
-    }
-
-    function onOfficeError() {
-      if (loading) loading.hidden = true;
-      if (fallback) fallback.hidden = false;
-    }
-
-    preview.officeTimer = window.setTimeout(function () {
-      if (preview.key !== resource.key || !loading || loading.hidden) return;
-      loading.hidden = true;
-      if (fallback) fallback.hidden = false;
-      if (fallbackText) fallbackText.textContent = '转换时间较长，可先在新窗口打开或下载查看。';
-    }, 25000);
+    var iframe=document.querySelector('[data-office]');
+    var loading=document.querySelector('[data-office-loading]'),fallback=document.querySelector('[data-office-fallback]');
+    if(!iframe)return;
+    if(loading)loading.hidden=true;if(fallback)fallback.hidden=true;
+    var url=new URL('./resources/office-viewer/index.html',location.href);
+    url.searchParams.set('src',new URL(resource.src,location.href).href);url.searchParams.set('type',resource.type);url.searchParams.set('title',resource.title);
+    iframe.title=resource.title+' · 原文件在线预览';
+    iframe.setAttribute('sandbox','allow-scripts allow-same-origin allow-downloads');
+    iframe.src=url.href;
   }
 
   /* ------------------------------------------------------------------ 事件绑定 */
 
   function bind() {
+    window.addEventListener('message',function(event){
+      var frame=document.querySelector('[data-office]');
+      if(event.origin!==location.origin||!frame||event.source!==frame.contentWindow||event.data?.kind!=='course-office-preview')return;
+      if(event.data.state==='close')closePreview();
+    });
     document.querySelector('[data-search-form]').addEventListener('submit',function(event){event.preventDefault();state.q=el.searchInput.value.trim().toLowerCase();render();writeUrl();});
     document.querySelectorAll('[data-phase-tab]').forEach(function(tab){tab.addEventListener('click',function(){state.phase=state.phase===tab.dataset.phaseTab?'all':tab.dataset.phaseTab;render();writeUrl();});});
     document.querySelectorAll('[data-task-link]').forEach(function(link){link.addEventListener('click',function(event){
@@ -660,9 +647,9 @@
       if (event.key === 'Escape') {
         event.preventDefault();
         closePreview();
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === 'ArrowLeft' && event.target.tagName !== 'VIDEO') {
         stepPreview(-1);
-      } else if (event.key === 'ArrowRight') {
+      } else if (event.key === 'ArrowRight' && event.target.tagName !== 'VIDEO') {
         stepPreview(1);
       }
     });
