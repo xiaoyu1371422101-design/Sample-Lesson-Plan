@@ -1,39 +1,27 @@
-/* 以 index.html 为准，同步各栏目顶部的视频、课程信息和动态图。 */
+/* 所有栏目使用 index.html 切换显示，旧栏目网址保留兼容入口。 */
 const fs = require('fs');
 const path = require('path');
-
-const pages = ['课程图谱.html', '岗位能力图谱.html', '思政素养.html', '学习路径.html', '课程资源.html', '教学资源.html', '教学评价.html'];
-
-function heroRange(html) {
-  const start = html.indexOf('<div class="hero-body ');
-  const end = html.indexOf('</header>', start);
-  if (start < 0 || end < 0) throw Error('找不到首页顶部区域');
-  return { start, end };
-}
-
+const routes = {
+  '课程图谱.html': 'course-graph',
+  '岗位能力图谱.html': 'role-capability',
+  '思政素养.html': 'civics-materials',
+  '学习路径.html': 'learning-path',
+  '课程资源.html': 'course-resources',
+  '教学资源.html': 'course-resources',
+  '教学评价.html': 'assessment',
+};
 function syncHomeHeaders(siteRoot) {
   const home = fs.readFileSync(path.join(siteRoot, 'index.html'), 'utf8');
-  const range = heroRange(home);
-  const shared = home.slice(range.start, range.end);
-  if (!shared.includes('course-intro.mp4') || !shared.includes('data-course-banner')) {
-    throw Error('首页必须包含课程介绍视频和动态图后才能同步');
+  for (const tab of new Set(Object.values(routes))) {
+    if (!home.includes('data-panel="' + tab + '"')) throw Error('首页缺少栏目：' + tab);
   }
-  const styles = [...home.matchAll(/<link\b[^>]*href="\.\/resources\/(?:home-layout\.fixed\.css|banner\/[^"?]+\.css)[^"]*"[^>]*>/g)].map(match => match[0]);
-  const scripts = [...home.matchAll(/<script\b[^>]*src="\.\/resources\/banner\/[^"]+"[^>]*><\/script>/g)].map(match => match[0]);
-  if (styles.length < 2 || scripts.length < 2) throw Error('首页缺少动态图样式或脚本');
-  for (const page of pages) {
-    const file = path.join(siteRoot, page);
-    let html = fs.readFileSync(file, 'utf8');
-    const target = heroRange(html);
-    html = html.slice(0, target.start) + shared + html.slice(target.end);
-    html = html.replace(/<link\b[^>]*href="\.\/resources\/(?:home-layout\.fixed\.css|banner\/[^"?]+\.css)[^"]*"[^>]*>/g, '');
-    html = html.replace(/<script\b[^>]*src="\.\/resources\/banner\/[^"]+"[^>]*><\/script>/g, '');
-    html = html.replace('</head>', styles.join('') + '</head>');
-    html = html.replace('</body>', scripts.join('') + '</body>');
-    fs.writeFileSync(file, html, 'utf8');
+  if (!home.includes('course-intro.mp4') || !home.includes('data-course-banner')) throw Error('首页缺少课程介绍视频或动态图');
+  for (const [name, tab] of Object.entries(routes)) {
+    const target = './index.html?tab=' + tab + '#section-' + tab;
+    const redirect = '<!doctype html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + name.replace('.html', '') + ' · AI+新媒体运营</title><link rel="canonical" href="' + target + '"><meta http-equiv="refresh" content="0;url=' + target + '"><script>(function(){var url=new URL("./index.html",location.href);url.search=location.search;if(!url.searchParams.has("tab"))url.searchParams.set("tab",' + JSON.stringify(tab) + ');url.hash=location.hash||"section-"+url.searchParams.get("tab");location.replace(url.href);})();</script></head><body><p>正在打开课程栏目……<a href="' + target + '">点击进入</a></p></body></html>\n';
+    fs.writeFileSync(path.join(siteRoot, name), redirect, 'utf8');
   }
-  console.log('已同步首页和 ' + pages.length + ' 个栏目页的视频与动态图。');
+  console.log('已生成 7 个栏目兼容入口，顶部和栏目内容统一使用 index.html。');
 }
-
 if (require.main === module) syncHomeHeaders(path.resolve(__dirname, '../site'));
-module.exports = { syncHomeHeaders, pages };
+module.exports = { syncHomeHeaders, pages: Object.keys(routes) };
