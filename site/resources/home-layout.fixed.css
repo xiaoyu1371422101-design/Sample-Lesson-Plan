@@ -54,3 +54,10 @@ body.lv4 .hero.hero-redesigned .hero-intro .hero-actions { margin-top: 20px; }
   body.lv4 .hero.hero-redesigned .hero-media { grid-template-columns: 1fr; gap: 22px; }
 }
 body.lv4 .hero.hero-redesigned .hero-video-player { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: inherit; background: #241307; }
+body.lv4 .hero.hero-redesigned .hero-video { position: relative; overflow: hidden; }
+body.lv4 .hero.hero-redesigned .hero-video-cover { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: #f6d6b7; cursor: pointer; }
+body.lv4 .hero.hero-redesigned .hero-video-cover[hidden] { display: none !important; }
+body.lv4 .hero.hero-redesigned .hero-video-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.lv4 .hero.hero-redesigned .hero-video-cover-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; padding-left: 3px; border: 2px solid #fff8ee; border-radius: 50%; background: rgba(87, 44, 15, .65); color: #fff; font-size: 22px; box-shadow: 0 4px 18px rgba(61, 30, 9, .25); }
+body.lv4 .hero.hero-redesigned .hero-video-cover:focus-visible { outline: 3px solid #f26522; outline-offset: -4px; }
+body.lv4 .hero.hero-redesigned .hero-video-cover-status { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; background: rgba(54, 27, 9, .8); color: #fff; font-size: 13px; }
