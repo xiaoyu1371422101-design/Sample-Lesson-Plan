@@ -185,7 +185,10 @@
     el.taskMeta.textContent = task.stats.count + ' 份资料 · ' + (state.phase!=='all' && phase ? phase.querySelector('[data-phase-label]').textContent : '全部教学环节');
     el.resultCount.textContent = matching.length + ' 份资料';
     el.searchEmpty.hidden=matching.length>0;
-    document.querySelector('[data-empty-message]').textContent = !task.stats.count ? '当前任务暂未上传资料，请选择其他任务。' : state.phase!=='all' ? '当前教学环节暂无匹配资料，可重置筛选查看本任务全部资料。' : '试试其他格式或关键词，或重置筛选查看全部资料。';
+    var emptyTitle = document.querySelector('[data-search-empty] h3');
+    var hasTaskResources = task.stats.count > 0;
+    if (emptyTitle) emptyTitle.textContent = hasTaskResources ? '暂无匹配的资料' : '课程建设中……';
+    document.querySelector('[data-empty-message]').textContent = !hasTaskResources ? '课程资源正在整理上线，敬请期待。' : state.phase!=='all' ? '当前教学环节暂无匹配资料，可重置筛选查看本任务全部资料。' : '试试其他格式或关键词，或重置筛选查看全部资料。';
     if(el.searchInput.value!==state.q)el.searchInput.value=state.q;
     document.querySelector('[data-library-reset]').hidden=!state.q;
   }
