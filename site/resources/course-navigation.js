@@ -5,6 +5,7 @@
   if (!panels.length) return;
   var tabs = Array.from(document.querySelectorAll('.lv4-tab[data-tab]'));
   var current = null;
+  var scrollFrame = null;
 
   function normalized(id) {
     return id === 'teaching-resources' ? 'course-resources' : id;
@@ -50,10 +51,21 @@
 
   function locate() {
     var bar = document.querySelector('.lv4-tabs');
-    if (bar) bar.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!bar) return;
+    if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
+    bar.scrollIntoView({ block: 'start', behavior: 'instant' });
+    // 等新栏目完成一帧布局，再校正一次定位，避免图谱挂载影响滚动位置。
+    scrollFrame = window.requestAnimationFrame(function () {
+      scrollFrame = null;
+      if (current && !current.overview) bar.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   }
 
   function select(selection, scrollToPanel) {
+    if (scrollFrame !== null) {
+      window.cancelAnimationFrame(scrollFrame);
+      scrollFrame = null;
+    }
     var url = new URL(location.href);
     if (selection.overview) {
       url.searchParams.delete('tab');
