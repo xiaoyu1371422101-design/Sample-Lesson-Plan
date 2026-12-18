@@ -12,6 +12,9 @@
   var videoStatusStyle=document.createElement('style');
   videoStatusStyle.textContent='.rsc-video-stage{position:relative}.resource-video-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(18,10,6,.66);color:#fff0de;font:15px/1.9 "Microsoft YaHei",sans-serif;text-align:center;pointer-events:none}.resource-video-status[hidden]{display:none!important}';
   document.head.appendChild(videoStatusStyle);
+  var htmlPreviewStyle = document.createElement('style');
+  htmlPreviewStyle.textContent = '.library-html-preview{position:relative;flex-direction:column}.library-html-preview:not([hidden]){display:flex}.library-html-preview .rsc-html-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:#fffdfb;border-bottom:1px solid #eaded2;font:13px/1.6 "Microsoft YaHei",sans-serif}.rsc-html-toolbar a{color:#a64215;text-decoration:underline;white-space:nowrap}.library-html-preview iframe{flex:1;min-height:0}.rsc-html-loading{position:absolute;inset:48px 0 0;display:flex;align-items:center;justify-content:center;padding:28px;background:#fffdfb;color:#795c48;text-align:center;font:14px/1.8 "Microsoft YaHei",sans-serif}.rsc-html-loading[hidden]{display:none!important}';
+  document.head.appendChild(htmlPreviewStyle);
   function videoStatus(text) {
     var stage=document.querySelector('.rsc-video-stage');if(!stage)return;
     var status=stage.querySelector('[data-video-status]');
@@ -240,7 +243,13 @@
       video.removeAttribute('src');
       video.load();
     }
-    var htmlFrame = document.querySelector('[data-html-preview]'); if (htmlFrame) htmlFrame.removeAttribute('src');
+    var htmlFrame = document.querySelector('[data-html-preview]');
+    if (htmlFrame) {
+      htmlFrame.onload = htmlFrame.onerror = null;
+      htmlFrame.removeAttribute('src');
+    }
+    var htmlLoading = document.querySelector('[data-html-loading]');
+    if (htmlLoading) htmlLoading.hidden = true;
     var iframe = body.querySelector('[data-office]');
     if (iframe) iframe.removeAttribute('src');
     if (preview.officeTimer) {
@@ -287,7 +296,7 @@
 
     if (!nativeOffice && (resource.type === 'html' || resource.previewType === 'html')) {
       showBody('html'); el.previewEmpty.hidden = Boolean(resource.src);
-      if (resource.src) document.querySelector('[data-html-preview]').src = resource.previewSrc || resource.src;
+      if (resource.src) mountHtml(resource);
     }
     var hasFile = Boolean(resource.src);
     if (nativeOffice) {
@@ -348,6 +357,53 @@
   }
 
   /* ------------------------------------------------------------------ 各格式预览 */
+
+  function mountHtml(resource) {
+    var frame = document.querySelector('[data-html-preview]');
+    if (!frame) return;
+    var stage = frame.parentElement;
+    var toolbar = stage.querySelector('[data-html-toolbar]');
+    if (!toolbar) {
+      toolbar = document.createElement('div');
+      toolbar.className = 'rsc-html-toolbar';
+      toolbar.dataset.htmlToolbar = '';
+      var label = document.createElement('span');
+      label.textContent = '实训网页预览';
+      var link = document.createElement('a');
+      link.textContent = '新窗口打开 ↗';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      toolbar.append(label, link);
+      stage.insertBefore(toolbar, frame);
+    }
+    var loading = stage.querySelector('[data-html-loading]');
+    if (!loading) {
+      loading = document.createElement('div');
+      loading.className = 'rsc-html-loading';
+      loading.dataset.htmlLoading = '';
+      loading.setAttribute('role', 'status');
+      loading.setAttribute('aria-live', 'polite');
+      stage.appendChild(loading);
+    }
+    var url = new URL(resource.previewSrc || resource.src, location.href);
+    toolbar.querySelector('a').href = url.href;
+    loading.textContent = '正在加载实训网页' + (resource.metaLabel ? '（' + resource.metaLabel + '）' : '') + '，首次打开可能需要较长时间，请稍候。也可点击上方“新窗口打开”。';
+    loading.hidden = false;
+    frame.title = resource.title;
+    frame.onload = function () {
+      if (preview.key !== resource.key || el.modal.hidden) return;
+      try {
+        if (!frame.contentDocument || frame.contentWindow.location.href === 'about:blank') return;
+      } catch (_) {}
+      loading.hidden = true;
+    };
+    frame.onerror = function () {
+      if (preview.key !== resource.key || el.modal.hidden) return;
+      loading.textContent = '实训网页加载失败，请关闭后重试，或点击上方“新窗口打开”。';
+      loading.hidden = false;
+    };
+    frame.src = url.href;
+  }
 
   function mountVideo(resource) {
     var video = document.querySelector('[data-video]');
