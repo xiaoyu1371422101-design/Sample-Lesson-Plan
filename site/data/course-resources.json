@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "key": "4fc294c5512d5f3e",
+    "taskCode": "1.1",
+    "type": "video",
+    "phase": "microvideo",
+    "src": "./course-content/01/1.1/%E5%BE%AE%E8%AF%BE%E8%A7%86%E9%A2%91/%E5%B8%B8%E8%A7%81%E7%9A%84%E7%9F%AD%E8%A7%86%E9%A2%91%E8%B4%A6%E5%8F%B7%E7%B1%BB%E5%9E%8B.mp4",
+    "title": "常见的短视频账号类型",
+    "metaLabel": "59.0 MB",
+    "dateLabel": "2026-12-17",
+    "summary": "",
+    "kkUrl": "",
+    "previewType": "",
+    "previewSrc": "",
+    "originalName": "常见的短视频账号类型.mp4"
+  },
+  {
+    "key": "6a1ec54021bd1140",
+    "taskCode": "1.1",
+    "type": "video",
+    "phase": "microvideo",
+    "src": "./course-content/01/1.1/%E5%BE%AE%E8%AF%BE%E8%A7%86%E9%A2%91/%E7%9F%AD%E8%A7%86%E9%A2%91%E4%BF%A1%E6%81%AF%E8%AE%BE%E7%BD%AE.mp4",
+    "title": "短视频信息设置",
+    "metaLabel": "49.2 MB",
+    "dateLabel": "2026-12-17",
+    "summary": "",
+    "kkUrl": "",
+    "previewType": "",
+    "previewSrc": "",
+    "originalName": "短视频信息设置.mp4"
+  },
+  {
+    "key": "9a8e2bc602772887",
+    "taskCode": "1.1",
+    "type": "ppt",
+    "phase": "courseware",
+    "src": "./course-content/01/1.1/%E6%95%99%E5%AD%A6%E8%AF%BE%E4%BB%B6/%E7%9F%AD%E8%A7%86%E9%A2%91%E8%B4%A6%E5%8F%B7%E5%88%9B%E5%BB%BA.pptx",
+    "title": "短视频账号创建",
+    "metaLabel": "67.1 MB",
+    "dateLabel": "2026-12-17",
+    "summary": "",
+    "kkUrl": "",
+    "previewType": "",
+    "previewSrc": "",
+    "originalName": "短视频账号创建.pptx"
+  },
+  {
+    "key": "b4437d3184c4dcfc",
+    "taskCode": "1.1",
+    "type": "video",
+    "phase": "microvideo",
+    "src": "./course-content/01/1.1/%E5%BE%AE%E8%AF%BE%E8%A7%86%E9%A2%91/%E7%9F%AD%E8%A7%86%E9%A2%91%E8%B4%A6%E5%8F%B7%E5%AE%9A%E4%BD%8D.mp4",
+    "title": "短视频账号定位",
+    "metaLabel": "72.3 MB",
+    "dateLabel": "2026-12-17",
+    "summary": "",
+    "kkUrl": "",
+    "previewType": "",
+    "previewSrc": "",
+    "originalName": "短视频账号定位.mp4"
+  },
+  {
+    "key": "d05d89e5f75025c5",
+    "taskCode": "1.1",
+    "type": "video",
+    "phase": "microvideo",
+    "src": "./course-content/01/1.1/%E5%BE%AE%E8%AF%BE%E8%A7%86%E9%A2%91/%E7%9F%AD%E8%A7%86%E9%A2%91%E8%B4%A6%E5%8F%B7%E7%9F%A9%E9%98%B5%E6%90%AD%E5%BB%BA.mp4",
+    "title": "短视频账号矩阵搭建",
+    "metaLabel": "80.8 MB",
+    "dateLabel": "2026-12-17",
+    "summary": "",
+    "kkUrl": "",
+    "previewType": "",
+    "previewSrc": "",
+    "originalName": "短视频账号矩阵搭建.mp4"
+  }
+]
