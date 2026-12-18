@@ -8,6 +8,17 @@
   var DATA = window.__RESOURCES__;
   if (!DATA) return;
 
+  // 分类属于当前任务，放在任务标题和资料列表之间；所有任务页共用此布局。
+  var taskPhases = document.querySelector('.library-phases');
+  var taskCanvas = document.querySelector('.library-canvas');
+  var canvasResults = taskCanvas && taskCanvas.querySelector('.canvas-results');
+  if (taskPhases && canvasResults) {
+    taskCanvas.insertBefore(taskPhases, canvasResults);
+    var taskPhaseStyle = document.createElement('style');
+    taskPhaseStyle.textContent = '.library-canvas > .canvas-header{border-bottom:0;padding-bottom:8px}.library-canvas > .library-phases{flex-wrap:wrap;gap:0 14px;padding:0;max-width:100%;overflow:visible}.library-canvas > .library-phases button{flex:0 0 auto}';
+    document.head.appendChild(taskPhaseStyle);
+  }
+
 
   var videoStatusStyle=document.createElement('style');
   videoStatusStyle.textContent='.rsc-video-stage{position:relative}.resource-video-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(18,10,6,.66);color:#fff0de;font:15px/1.9 "Microsoft YaHei",sans-serif;text-align:center;pointer-events:none}.resource-video-status[hidden]{display:none!important}';
