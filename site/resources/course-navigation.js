@@ -82,7 +82,7 @@
     var tab = normalized(control.dataset.tabLink || control.dataset.tab);
     if (ids.indexOf(tab) < 0) return;
     event.preventDefault();
-    select({ tab: tab, overview: false }, !control.closest('.lv4-nav'));
+    select({ tab: tab, overview: false }, true);
   });
 
   tabs.forEach(function (tab, index) {
